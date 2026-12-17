@@ -1,0 +1,5 @@
+strategy,basis,distance_calculation,write_distance_cache,read_distance_cache
+gridsearch,total,0.91,0.0,0.0
+grid_pruning,after_prescreening,0.91,0.0,0.0
+cache,total,0.71,0.11,0.09
+cache_pruning,total,0.65,0.1,0.08

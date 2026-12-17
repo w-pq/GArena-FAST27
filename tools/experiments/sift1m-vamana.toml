@@ -1,0 +1,22 @@
+algorithm = "vamana"
+params = "R=4:64:4;L=4:64:4"
+targets = [
+  "qps:10:1000:0.9",
+  "qps:100:1000:0.9",
+  "qps:1000:1000:0.9",
+  "qps:100:1000:0.85",
+  "qps:100:1000:0.95",
+  "qps:100:1000:0.99",
+  "latency:100:1000:0.9",
+]
+orders = ["bo"]
+bo_target = "qps:100:1000:0.9"
+subset = true
+
+data_path = "/absolute/path/to/datasets/sift1m/base.fbin"
+query_path = "/absolute/path/to/datasets/sift1m/query.fbin"
+gt_path = "/absolute/path/to/datasets/sift1m/gt-1000.ibin"
+data_type = "float"
+
+output_dir = "AE/results/runs/sift1m-vamana"
+log_path = "AE/results/runs/sift1m-vamana/run.ansi.log"

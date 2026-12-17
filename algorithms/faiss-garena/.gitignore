@@ -1,0 +1,46 @@
+# Build artifacts
+*.swp
+*.swo
+*.o
+*.a
+*.dSYM
+*.so
+*.dylib
+*.pyc
+__pycache__/
+*~
+
+# Build directories
+/build/
+build-*/
+
+# Autotools (legacy)
+/config.*
+/aclocal.m4
+/autom4te.cache/
+/makefile.inc
+/bin/
+/c_api/bin/
+/c_api/gpu/bin/
+/tests/test
+/tests/gtest/
+
+# Generated SWIG files
+faiss/python/swigfaiss_avx2.swig
+faiss/python/swigfaiss_avx512.swig
+faiss/python/swigfaiss_avx512_spr.swig
+faiss/python/swigfaiss_sve.swig
+
+# IDE / editor
+.vscode/
+.cursor/
+
+# Dataset (large binary files)
+dataset/
+
+# Python environments
+faiss_env/
+venv/
+
+# Claude Code
+.claude/

@@ -1,0 +1,9 @@
+AE/**/*.bin filter=lfs diff=lfs merge=lfs -text
+AE/**/*.fbin filter=lfs diff=lfs merge=lfs -text
+AE/**/*.ibin filter=lfs diff=lfs merge=lfs -text
+AE/results/archive/**/*.csv text eol=lf
+AE/results/archive/**/*.txt text eol=lf
+AE/results/archive/**/*.json text eol=lf
+AE/results/archive/**/*.md text eol=lf
+AE/results/archive/**/*.canvas.tsx text eol=lf
+AE/results/archive/**/analysis/table.txt whitespace=-trailing-space

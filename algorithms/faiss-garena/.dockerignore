@@ -1,0 +1,20 @@
+# Keep large datasets, build artifacts and logs out of the Docker build context.
+dataset/
+build/
+build-*/
+log-*/
+docker-output/
+
+# Exclude unused directories.
+BO/
+benchs/
+demos/
+perf_tests/
+tests/
+tutorial/
+contrib/
+conda/
+faiss-gpu/
+hnswlib/
+misc/
+figure/

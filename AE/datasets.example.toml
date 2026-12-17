@@ -1,0 +1,7 @@
+[sift10m]
+data_path = "/absolute/path/to/sift10m/base.bin"
+data_type = "uint8"
+
+[deep10m]
+data_path = "/absolute/path/to/deep10m/base.bin"
+data_type = "float"

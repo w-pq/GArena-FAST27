@@ -1,0 +1,39 @@
+\providecommand\IfDocumentMetadataTF[2]{#1}
+\documentclass[border=0.5pt]{standalone}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{txfonts}
+\usepackage{xcolor}
+
+\definecolor{historicaldarkred}{RGB}{146,41,38}
+\newcommand{\degraded}[1]{{\color{historicaldarkred}#1}}
+
+\begin{document}
+\setlength{\textwidth}{7in}
+\fontsize{7.0pt}{8.4pt}\selectfont
+\setlength{\heavyrulewidth}{0.4pt}
+\setlength{\lightrulewidth}{0.4pt}
+\setlength{\cmidrulewidth}{0.4pt}
+\setlength{\arrayrulewidth}{0.4pt}
+\noindent\resizebox{\textwidth}{!}{\begin{tabular}{lclc|cc|cc|cc|cc|cc}
+    \toprule
+    \textbf{Dataset} & \textbf{Metric} & \textbf{top-$k$} & \textbf{Recall} &
+    \multicolumn{2}{c}{\textbf{Grid Search}} &
+    \multicolumn{2}{c}{\textbf{GArena w/o Pruning}} &
+    \multicolumn{2}{c}{\textbf{GArena w/ Pruning}} &
+    \multicolumn{2}{c}{\textbf{VDTuner (Budget 1)}} &
+    \multicolumn{2}{c}{\textbf{VDTuner (Budget 2)}} \\
+    \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(lr){9-10}
+    \cmidrule(lr){11-12} \cmidrule(lr){13-14}
+    & & & & \textbf{Perf} & \textbf{Time} &
+    \textbf{Perf} & \textbf{Time} &
+    \textbf{Perf} & \textbf{Time} &
+    \textbf{Perf} & \textbf{Time} &
+    \textbf{Perf} & \textbf{Time} \\
+    \midrule
+@ROWS@
+    \bottomrule
+\end{tabular}}
+\end{document}

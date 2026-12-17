@@ -1,0 +1,4 @@
+dataset,topK,recall_threshold,metric,build_threads,cache_time_s,cache_pruning_time_s
+sift10m,100,0.85,QPS,128,6035.563565,3766.294794
+sift10m,100,0.9,QPS,128,6035.563565,3689.427474
+sift10m,100,0.95,QPS,128,6035.563565,3818.780269

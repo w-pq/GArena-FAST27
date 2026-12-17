@@ -1,0 +1,5 @@
+matplotlib>=3.9,<4
+numpy>=2.0,<3
+pandas>=2.2,<3
+seaborn>=0.13,<1
+PyMuPDF>=1.24.3,<2
