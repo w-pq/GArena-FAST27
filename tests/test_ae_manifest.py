@@ -361,6 +361,27 @@ class ManifestTests(unittest.TestCase):
                 with self.assertRaises(FileNotFoundError):
                     render(asset, Path(folder), Path(folder) / "out")
 
+    def test_perf_preflight_failure_preserves_run_id(self):
+        from AE.shared.runner.suite import main
+
+        for asset in ("all", "fig13"):
+            with self.subTest(asset=asset), tempfile.TemporaryDirectory() as folder:
+                args = ["suite", asset, "--results-root", folder, "--run-id", "preflight"]
+                with (
+                    patch("sys.argv", args),
+                    patch("AE.experiments.fig13.cpu_profile.check_support",
+                          side_effect=ValueError("cycles unavailable")),
+                    patch("AE.shared.runner.suite.run_suite") as run,
+                    patch("sys.stderr") as stderr,
+                    self.assertRaises(SystemExit) as exit_info,
+                ):
+                    main()
+                self.assertEqual(exit_info.exception.code, 2)
+                self.assertIn("cycles unavailable", str(stderr.write.call_args_list))
+                run.assert_not_called()
+                for parent in ("runs", ".staging"):
+                    self.assertFalse((Path(folder) / parent / "preflight").exists())
+
     def test_fig13_interruption_leaves_no_published_results(self):
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder)

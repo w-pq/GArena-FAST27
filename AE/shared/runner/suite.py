@@ -284,6 +284,13 @@ def main():
         stage = base / ".staging" / args.run_id
         if root.exists() or stage.exists():
             cli.error("Run ID already exists. Use a new ID for an independent run.")
+        if args.asset in ("all", "fig13"):
+            from AE.experiments.fig13.cpu_profile import check_support
+
+            try:
+                check_support()
+            except (OSError, ValueError) as exc:
+                cli.error(f"Figure 13 perf check failed. See README sections C and D.1. {exc}")
         stage.mkdir(parents=True)
         return run_suite(args, inputs, override, stage, root)
 
