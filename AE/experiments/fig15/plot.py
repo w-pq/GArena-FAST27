@@ -109,7 +109,6 @@ def add_panel_tag(
     x: float | None = None,
     y: float | None = None,
     math: bool = False,
-    size: float = FONT_SIZE,
 ) -> None:
     if loc == "lower right":
         x_pos, y_pos, ha, va = 0.96, 0.18, "right", "bottom"
@@ -129,13 +128,13 @@ def add_panel_tag(
         "zorder": 10,
     }
     if math:
-        axis.text(x_pos, y_pos, tag, fontsize=size, **text_kwargs)
+        axis.text(x_pos, y_pos, tag, fontsize=FONT_SIZE, **text_kwargs)
     else:
         axis.text(
             x_pos,
             y_pos,
             tag,
-            fontproperties=FontProperties(family="Gill Sans", weight="semibold", size=size),
+            fontproperties=FontProperties(family="Gill Sans", weight="semibold", size=FONT_SIZE),
             linespacing=0.95,
             **text_kwargs,
         )
@@ -222,7 +221,6 @@ def main() -> int:
             x=0.72 if index == 2 else None,
             y=0.025,
             math=math_tag,
-            size=7.25 if index == 1 else FONT_SIZE,
         )
         quality_axes.append(axis)
     quality_axes[0].set_ylabel("Relative QPS (%)")
@@ -243,7 +241,7 @@ def main() -> int:
     right_peak = max(sift_tuning_time_s[-2:] + deep_tuning_time_s[-2:])
     time_axis.set_yticks([low, (low + high) / 2, high])
     time_axis.set_ylim(low - 0.12 * span, max(high + 0.10 * span, right_peak + 0.6 * span))
-    add_panel_tag(time_axis, "(d) W", loc="upper right")
+    add_panel_tag(time_axis, "(d) W–Time", loc="upper right")
 
     cache_axis = fig.add_subplot(bottom[0, 1])
     draw_line(cache_axis, sift_cache_mb, SIFT_COLOR, "o")
@@ -255,7 +253,7 @@ def main() -> int:
     cache_axis.yaxis.set_label_position("right")
     cache_axis.set_ylim(0, 5)
     cache_axis.set_yticks([0, 2, 4])
-    add_panel_tag(cache_axis, "(e) W", y=0.88)
+    add_panel_tag(cache_axis, "(e) W–Cache", y=0.88)
 
     for axis in [*quality_axes, time_axis, cache_axis]:
         axis.tick_params(direction="out", length=2.5, width=0.8)
